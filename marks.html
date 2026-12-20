@@ -1,0 +1,85 @@
+ 
+{% extends "base.html" %}
+
+{% block title %}Marks Management{% endblock %}
+{% block heading %}Marks Management{% endblock %}
+
+{% block content %}
+
+<h2>Add Student Marks</h2>
+
+<form action="/add_marks" method="POST">
+
+    <label>Select Student</label><br>
+    <select name="s_id" required>
+        <option value="">Select Student</option>
+        {% for student in students %}
+        <option value="{{ student.s_id }}">
+            {{ student.s_name }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label>Select Course</label><br>
+    <select name="c_id" required>
+        <option value="">Select Course</option>
+        {% for course in courses %}
+        <option value="{{ course.c_id }}">
+            {{ course.c_name }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label>Marks Obtained</label><br>
+    <input type="number" name="marks_obtained"
+           min="0" max="100" required>
+    <br><br>
+
+    <button type="submit">Save Marks</button>
+
+</form>
+
+<hr>
+
+<h2>Student Marks Records</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Mark ID</th>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Marks</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for record in marks %}
+        <tr>
+            <td>{{ record.mark_id }}</td>
+            <td>{{ record.s_id }}</td>
+            <td>{{ record.s_name }}</td>
+            <td>{{ record.c_name }}</td>
+            <td>{{ record.marks_obtained }}</td>
+            <td>
+                <a href="/edit_marks/{{ record.mark_id }}">Edit</a>
+                |
+                <a href="/delete_marks/{{ record.mark_id }}"
+                   onclick="return confirm('Delete these marks?')">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No marks records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

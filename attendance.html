@@ -1,0 +1,79 @@
+ 
+{% extends "base.html" %}
+
+{% block title %}Attendance Management{% endblock %}
+{% block heading %}Attendance Management{% endblock %}
+
+{% block content %}
+
+<h2>Mark Student Attendance</h2>
+
+<form action="/add_attendance" method="POST">
+
+    <label>Select Student</label><br>
+    <select name="s_id" required>
+        <option value="">Select Student</option>
+        {% for student in students %}
+        <option value="{{ student.s_id }}">
+            {{ student.s_name }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label>Attendance Date</label><br>
+    <input type="date" name="attendance_date" required>
+    <br><br>
+
+    <label>Attendance Status</label><br>
+    <select name="status" required>
+        <option value="">Select Status</option>
+        <option value="Present">Present</option>
+        <option value="Absent">Absent</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Save Attendance</button>
+
+</form>
+
+<hr>
+
+<h2>Attendance Records</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Attendance ID</th>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for record in attendance %}
+        <tr>
+            <td>{{ record.attendance_id }}</td>
+            <td>{{ record.s_id }}</td>
+            <td>{{ record.s_name }}</td>
+            <td>{{ record.attendance_date }}</td>
+            <td>{{ record.status }}</td>
+            <td>
+                <a href="/delete_attendance/{{ record.attendance_id }}"
+                   onclick="return confirm('Delete this attendance record?')">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No attendance records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+ 
+{% extends "base.html" %}
+
+{% block title %}Course Management{% endblock %}
+{% block heading %}Course Management{% endblock %}
+
+{% block content %}
+
+<h2>Add New Course</h2>
+
+<form action="/add_course" method="POST">
+
+    <label>Course ID</label><br>
+    <input type="number" name="c_id" required>
+    <br><br>
+
+    <label>Course Name</label><br>
+    <input type="text" name="c_name" placeholder="Enter course name" required>
+    <br><br>
+
+    <label>Department</label><br>
+    <select name="d_id" required>
+        <option value="">Select Department</option>
+        {% for department in departments %}
+        <option value="{{ department.d_id }}">
+            {{ department.d_name }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <button type="submit">Add Course</button>
+
+</form>
+
+<hr>
+
+<h2>Course Records</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Course ID</th>
+            <th>Course Name</th>
+            <th>Department</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.c_id }}</td>
+            <td>{{ course.c_name }}</td>
+            <td>{{ course.d_name }}</td>
+            <td>
+                <a href="/edit_course/{{ course.c_id }}">Edit</a>
+                |
+                <a href="/delete_course/{{ course.c_id }}"
+                   onclick="return confirm('Delete this course?')">Delete</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">No courses found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

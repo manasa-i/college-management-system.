@@ -1,0 +1,44 @@
+ 
+{% extends "base.html" %}
+
+{% block title %}Edit Student{% endblock %}
+{% block heading %}Edit Student Details{% endblock %}
+
+{% block content %}
+
+<h2>Update Student Information</h2>
+
+<form action="/edit/{{ student.s_id }}" method="POST">
+
+    <label>Student Name</label><br>
+    <input type="text" name="name"
+           value="{{ student.s_name }}" required>
+    <br><br>
+
+    <label>Email</label><br>
+    <input type="email" name="email"
+           value="{{ student.email }}" required>
+    <br><br>
+
+    <label>Age</label><br>
+    <input type="number" name="age"
+           value="{{ student.age }}" required>
+    <br><br>
+
+    <label>Department</label><br>
+    <select name="d_id" required>
+        {% for department in departments %}
+        <option value="{{ department.d_id }}"
+            {% if department.d_id == student.d_id %}selected{% endif %}>
+            {{ department.d_name }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <button type="submit">Update Student</button>
+    <a href="/">Cancel</a>
+
+</form>
+
+{% endblock %}

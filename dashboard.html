@@ -1,0 +1,90 @@
+  
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block heading %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>System Overview</h2>
+
+<div class="dashboard-cards">
+
+    <div class="stat-card">
+        <div class="stat-icon">👨‍🎓</div>
+        <h3>Total Students</h3>
+        <p>{{ total_students }}</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <h3>Total Courses</h3>
+        <p>{{ total_courses }}</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <h3>Enrollments</h3>
+        <p>{{ total_enrollments }}</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <h3>Attendance Records</h3>
+        <p>{{ total_attendance }}</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <h3>Marks Records</h3>
+        <p>{{ total_marks }}</p>
+    </div>
+
+</div>
+
+<h2>Quick Actions</h2>
+
+<div class="quick-actions">
+
+    <a href="/" class="action-card">
+        <span>👨‍🎓</span>
+        <h3>Students</h3>
+        <p>Manage student details</p>
+    </a>
+
+    <a href="/courses" class="action-card">
+        <span>📚</span>
+        <h3>Courses</h3>
+        <p>Manage courses</p>
+    </a>
+
+    <a href="/enrollments" class="action-card">
+        <span>📝</span>
+        <h3>Enrollments</h3>
+        <p>Manage enrollments</p>
+    </a>
+
+    <a href="/attendance" class="action-card">
+        <span>📅</span>
+        <h3>Attendance</h3>
+        <p>Manage attendance</p>
+    </a>
+
+    <a href="/marks" class="action-card">
+        <span>📊</span>
+        <h3>Marks</h3>
+        <p>Manage student marks</p>
+    </a>
+
+    <!-- NEW AI ASSISTANT CARD -->
+
+    <a href="/ai-assistant" class="action-card">
+        <span>🤖</span>
+        <h3>CMS AI Assistant</h3>
+        <p>Ask questions about CMS using AI</p>
+    </a>
+
+</div>
+
+{% endblock %}

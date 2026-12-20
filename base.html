@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}College Management System{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>CMS CMS</h2>
+            <p class="sidebar-subtitle">College Management</p>
+
+            <hr>
+
+            <a href="/dashboard"
+               class="{% if request.path == '/dashboard' %}active{% endif %}">
+                Dashboard
+            </a>
+
+            <a href="/"
+               class="{% if request.path == '/' %}active{% endif %}">
+                Students
+            </a>
+
+            <a href="/courses"
+               class="{% if request.path.startswith('/courses') %}active{% endif %}">
+                Courses
+            </a>
+
+            <a href="/enrollments"
+               class="{% if request.path.startswith('/enrollments') %}active{% endif %}">
+                Enrollments
+            </a>
+
+            <a href="/attendance"
+               class="{% if request.path.startswith('/attendance') %}active{% endif %}">
+                Attendance
+            </a>
+
+            <a href="/marks"
+               class="{% if request.path.startswith('/marks') %}active{% endif %}">
+                Marks
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+                <h1>{% block heading %}College Management System{% endblock %}</h1>
+                <p>Admin Management Portal</p>
+            </header>
+
+            <section class="page-content">
+                {% block content %}
+                {% endblock %}
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

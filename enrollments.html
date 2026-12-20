@@ -1,0 +1,82 @@
+ 
+{% extends "base.html" %}
+
+{% block title %}Enrollment Management{% endblock %}
+{% block heading %}Enrollment Management{% endblock %}
+
+{% block content %}
+
+<h2>Enroll a Student</h2>
+
+<form action="/add_enrollment" method="POST">
+
+    <label>Select Student</label><br>
+    <select name="s_id" required>
+        <option value="">Select Student</option>
+        {% for student in students %}
+        <option value="{{ student.s_id }}">
+            {{ student.s_name }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label>Select Course</label><br>
+    <select name="c_id" required>
+        <option value="">Select Course</option>
+        {% for course in courses %}
+        <option value="{{ course.c_id }}">
+            {{ course.c_name }}
+        </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label>Enrollment Date</label><br>
+    <input type="date" name="enrollment_date" required>
+    <br><br>
+
+    <button type="submit">Enroll Student</button>
+
+</form>
+
+<hr>
+
+<h2>Enrollment Records</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Course ID</th>
+            <th>Course Name</th>
+            <th>Enrollment Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for enrollment in enrollments %}
+        <tr>
+            <td>{{ enrollment.s_id }}</td>
+            <td>{{ enrollment.s_name }}</td>
+            <td>{{ enrollment.c_id }}</td>
+            <td>{{ enrollment.c_name }}</td>
+            <td>{{ enrollment.enrollment_date }}</td>
+            <td>
+                <a href="/delete_enrollment/{{ enrollment.s_id }}/{{ enrollment.c_id }}"
+                   onclick="return confirm('Delete this enrollment?')">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No enrollment records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
